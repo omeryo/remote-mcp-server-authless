@@ -2,24 +2,13 @@ import SwiftUI
 import SwiftData
 import HueLensCore
 
-@main
-struct HueLensApp: App {
-    @State private var appState = AppState()
-
-    var body: some Scene {
-        WindowGroup {
-            RootView()
-                .environment(appState)
-        }
-        .modelContainer(appState.modelContainer)
-    }
-}
-
 // MARK: - App state
+// The @main entry point lives in the Xcode app target (HueLensApp/HueLensMain.swift),
+// which is why AppState and RootView are the package's public surface.
 
 @Observable
 @MainActor
-final class AppState {
+public final class AppState {
     var activeBridge: StoredBridge?
     var client: HueBridgeClient?
     var cache: HueResourceCache?
@@ -27,9 +16,9 @@ final class AppState {
     var intentEngine: IntentEngine?
     var isConnected = false
     var connectionError: HueLensError?
-    let modelContainer: ModelContainer
+    public let modelContainer: ModelContainer
 
-    init() {
+    public init() {
         modelContainer = (try? HueLensSchema.makeContainer()) ?? (try! HueLensSchema.makeContainer(inMemory: true))
     }
 
@@ -61,11 +50,13 @@ final class AppState {
 
 // MARK: - Root view
 
-struct RootView: View {
+public struct RootView: View {
     @Environment(AppState.self) private var appState
     @Query private var bridges: [StoredBridge]
 
-    var body: some View {
+    public init() {}
+
+    public var body: some View {
         if appState.isConnected {
             DeviceListView()
         } else if bridges.isEmpty {

@@ -74,11 +74,13 @@ struct DeviceDetailView: View {
                             value: Binding(
                                 get: { brightness },
                                 set: { newValue in
-                                    guard let executor = appState.executor else { return }
-                                    executor.debouncedPut(
-                                        "/resource/light/\(resource.resourceId)",
-                                        body: ["dimming": ["brightness": newValue]]
-                                    )
+                                    guard let client = appState.client else { return }
+                                    Task {
+                                        await client.debouncedPut(
+                                            "/resource/light/\(resource.resourceId)",
+                                            body: ["dimming": ["brightness": newValue]]
+                                        )
+                                    }
                                 }
                             ),
                             in: 1...100
@@ -251,13 +253,5 @@ struct DeviceDetailView: View {
               let str = String(data: pretty, encoding: .utf8)
         else { return String(data: data, encoding: .utf8) ?? "" }
         return str
-    }
-}
-
-// MARK: - CommandExecutor extension for debounced PUT from detail view
-
-extension CommandExecutor {
-    nonisolated func debouncedPut(_ path: String, body: some Encodable & Sendable) {
-        Task { await self.debouncedPut(path, body: body) }
     }
 }

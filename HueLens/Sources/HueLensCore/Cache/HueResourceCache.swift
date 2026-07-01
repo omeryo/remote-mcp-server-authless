@@ -23,10 +23,18 @@ actor HueResourceCache {
     // MARK: - Bulk load from full graph fetch
 
     func ingest(_ data: Data) throws {
-        // Decode as array of raw JSON objects with type discriminator
-        guard let array = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return }
+        // Accepts either the CLIP v2 envelope ({"data": [...], "errors": [...]})
+        // or a bare array of resource objects.
+        let json = try JSONSerialization.jsonObject(with: data)
+        let array: [[String: Any]]
+        if let envelope = json as? [String: Any], let inner = envelope["data"] as? [[String: Any]] {
+            array = inner
+        } else if let direct = json as? [[String: Any]] {
+            array = direct
+        } else {
+            return
+        }
 
-        let encoder = JSONEncoder()
         for obj in array {
             guard let typeStr = obj["type"] as? String,
                   let idStr = obj["id"] as? String else { continue }

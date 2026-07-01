@@ -182,10 +182,10 @@ struct DeviceListView: View {
     private func fetchAllResources() async {
         guard let client = appState.client, let cache = appState.cache else { return }
         do {
-            let (data, _) = try await URLSession.shared.data(from: URL(string: "placeholder")!)
+            let data = try await client.getRawResourceGraph()
             try await cache.ingest(data)
         } catch {
-            // Handled by SSE reconnection
+            // Transient failures are recovered by the SSE reconnect path
         }
     }
 

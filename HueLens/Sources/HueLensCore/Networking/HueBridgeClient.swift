@@ -47,6 +47,14 @@ actor HueBridgeClient {
         return try decode(T.self, from: data)
     }
 
+    // Fetches the complete resource graph as raw JSON for cache ingestion.
+    func getRawResourceGraph() async throws -> Data {
+        let request = try makeRequest(method: "GET", path: "/resource")
+        let (data, response) = try await session.data(for: request)
+        try validateResponse(response)
+        return data
+    }
+
     func delete(_ path: String) async throws {
         let request = try makeRequest(method: "DELETE", path: path)
         let (data, response) = try await session.data(for: request)

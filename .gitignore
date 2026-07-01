@@ -170,3 +170,10 @@ dist
 
 .dev.vars
 .wrangler/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.swiftpm/
+.build/
