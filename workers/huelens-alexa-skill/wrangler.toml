@@ -1,0 +1,19 @@
+name = "huelens-alexa-skill"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Binding to relay worker's Durable Object namespace (service binding)
+[[services]]
+binding = "RELAY_SESSION"
+service = "huelens-relay"
+
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+RELAY_WORKER_URL = "https://relay.huelens.app"
+
+[env.production]
+route = { pattern = "alexa.huelens.app/*", zone_name = "huelens.app" }

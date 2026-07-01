@@ -1,0 +1,31 @@
+{
+  "id": "33333333-0000-0000-0000-000000000003",
+  "id_v1": "/lights/3",
+  "type": "light",
+  "owner": {
+    "rid": "44444444-0000-0000-0000-000000000004",
+    "rtype": "device"
+  },
+  "metadata": {
+    "name": "Kitchen ceiling",
+    "archetype": "ceiling_round",
+    "function": "mixed"
+  },
+  "on": { "on": true },
+  "dimming": { "brightness": 80.0, "min_dim_level": 0.5 },
+  "color_temperature": {
+    "mirek": 366,
+    "mirek_valid": true,
+    "mirek_schema": { "mirek_minimum": 153, "mirek_maximum": 500 }
+  },
+  "color": {
+    "xy": { "x": 0.3691, "y": 0.3719 },
+    "gamut_type": "C",
+    "gamut": {
+      "red": { "x": 0.6915, "y": 0.3083 },
+      "green": { "x": 0.17, "y": 0.7 },
+      "blue": { "x": 0.1532, "y": 0.0475 }
+    }
+  },
+  "mode": "normal"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "11111111-0000-0000-0000-000000000001",
+  "id_v1": "/sensors/1",
+  "type": "motion",
+  "owner": {
+    "rid": "22222222-0000-0000-0000-000000000002",
+    "rtype": "device"
+  },
+  "metadata": {
+    "name": "Kitchen Hue motion sensor"
+  },
+  "enabled": true,
+  "motion": {
+    "motion": false,
+    "motion_valid": true
+  },
+  "sensitivity": {
+    "status": "set",
+    "sensitivity": 2,
+    "sensitivity_max": 4
+  }
+}
