@@ -4,18 +4,18 @@ import SwiftData
 
 // MARK: - Intent engine
 
-actor IntentEngine {
+public actor IntentEngine {
     private let modelContext: ModelContext
     private var activityMappings: [ActivityMapping]
 
-    init(modelContext: ModelContext, activityMappings: [ActivityMapping] = ActivityMapping.defaults) {
+    public init(modelContext: ModelContext, activityMappings: [ActivityMapping] = ActivityMapping.defaults) {
         self.modelContext = modelContext
         self.activityMappings = activityMappings
     }
 
     // MARK: - Public entry point
 
-    func parse(_ input: String) async -> HueLensCommand {
+    public func parse(_ input: String) async -> HueLensCommand {
         let normalized = normalize(input)
         let tokens = tokenize(normalized)
 
@@ -29,7 +29,7 @@ actor IntentEngine {
         return await buildCommand(intent: intent, entities: entities, original: normalized)
     }
 
-    func updateActivityMappings(_ mappings: [ActivityMapping]) {
+    public func updateActivityMappings(_ mappings: [ActivityMapping]) {
         activityMappings = mappings
     }
 

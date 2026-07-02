@@ -1,13 +1,13 @@
 import Foundation
 import Security
 
-actor KeychainService {
-    static let shared = KeychainService()
+public actor KeychainService {
+    public static let shared = KeychainService()
     private init() {}
 
     // MARK: - Bridge credentials
 
-    func saveBridgeCredential(_ credential: BridgeCredential) throws {
+    public func saveBridgeCredential(_ credential: BridgeCredential) throws {
         let data = try JSONEncoder().encode(credential)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -21,7 +21,7 @@ actor KeychainService {
         guard status == errSecSuccess else { throw HueLensError.keychainError(status) }
     }
 
-    func loadBridgeCredential(bridgeId: String) throws -> BridgeCredential {
+    public func loadBridgeCredential(bridgeId: String) throws -> BridgeCredential {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "com.huelens.bridge",
@@ -37,7 +37,7 @@ actor KeychainService {
         return try JSONDecoder().decode(BridgeCredential.self, from: data)
     }
 
-    func deleteBridgeCredential(bridgeId: String) {
+    public func deleteBridgeCredential(bridgeId: String) {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "com.huelens.bridge",
@@ -48,7 +48,7 @@ actor KeychainService {
 
     // MARK: - Relay token
 
-    func saveRelayToken(_ token: RelayToken) throws {
+    public func saveRelayToken(_ token: RelayToken) throws {
         let data = try JSONEncoder().encode(token)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -62,7 +62,7 @@ actor KeychainService {
         guard status == errSecSuccess else { throw HueLensError.keychainError(status) }
     }
 
-    func loadRelayToken() throws -> RelayToken {
+    public func loadRelayToken() throws -> RelayToken {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "com.huelens.relay",
@@ -78,7 +78,7 @@ actor KeychainService {
         return try JSONDecoder().decode(RelayToken.self, from: data)
     }
 
-    func deleteRelayToken() {
+    public func deleteRelayToken() {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "com.huelens.relay",
@@ -90,16 +90,30 @@ actor KeychainService {
 
 // MARK: - Credential types
 
-struct BridgeCredential: Codable, Sendable {
-    let bridgeId: String
-    let applicationKey: String
-    let clientKey: String?
-    let certificatePublicKeyHash: String
+public struct BridgeCredential: Codable, Sendable {
+    public let bridgeId: String
+    public let applicationKey: String
+    public let clientKey: String?
+    public let certificatePublicKeyHash: String
+
+    public init(bridgeId: String, applicationKey: String, clientKey: String?, certificatePublicKeyHash: String) {
+        self.bridgeId = bridgeId
+        self.applicationKey = applicationKey
+        self.clientKey = clientKey
+        self.certificatePublicKeyHash = certificatePublicKeyHash
+    }
 }
 
-struct RelayToken: Codable, Sendable {
-    let userId: String
-    let accessToken: String
-    let refreshToken: String
-    let expiresAt: Date
+public struct RelayToken: Codable, Sendable {
+    public let userId: String
+    public let accessToken: String
+    public let refreshToken: String
+    public let expiresAt: Date
+
+    public init(userId: String, accessToken: String, refreshToken: String, expiresAt: Date) {
+        self.userId = userId
+        self.accessToken = accessToken
+        self.refreshToken = refreshToken
+        self.expiresAt = expiresAt
+    }
 }

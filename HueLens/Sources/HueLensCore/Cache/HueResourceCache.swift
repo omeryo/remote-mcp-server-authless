@@ -3,7 +3,7 @@ import SwiftData
 
 // MARK: - Cache update notification
 
-enum CacheUpdate: Sendable {
+public enum CacheUpdate: Sendable {
     case fullReload
     case resourceUpdated(id: String, type: HueResourceType)
     case resourceAdded(id: String, type: HueResourceType)
@@ -12,17 +12,17 @@ enum CacheUpdate: Sendable {
 
 // MARK: - Resource cache actor
 
-actor HueResourceCache {
+public actor HueResourceCache {
     private let modelContext: ModelContext
     private var continuations: [UUID: AsyncStream<CacheUpdate>.Continuation] = [:]
 
-    init(modelContext: ModelContext) {
+    public init(modelContext: ModelContext) {
         self.modelContext = modelContext
     }
 
     // MARK: - Bulk load from full graph fetch
 
-    func ingest(_ data: Data) throws {
+    public func ingest(_ data: Data) throws {
         // Accepts either the CLIP v2 envelope ({"data": [...], "errors": [...]})
         // or a bare array of resource objects.
         let json = try JSONSerialization.jsonObject(with: data)
@@ -72,7 +72,7 @@ actor HueResourceCache {
 
     // MARK: - Apply SSE event patch
 
-    func applyEvent(_ event: HueBridgeEvent) throws {
+    public func applyEvent(_ event: HueBridgeEvent) throws {
         switch event {
         case .add(let type_, let id, let data):
             let idStr = id.uuidString.lowercased()
@@ -137,7 +137,7 @@ actor HueResourceCache {
 
     // MARK: - Updates stream
 
-    func updates() -> AsyncStream<CacheUpdate> {
+    public func updates() -> AsyncStream<CacheUpdate> {
         let id = UUID()
         return AsyncStream { continuation in
             self.continuations[id] = continuation

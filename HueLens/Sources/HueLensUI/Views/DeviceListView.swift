@@ -169,9 +169,13 @@ struct DeviceListView: View {
     private func startSSE() async {
         guard let client = appState.client, let cache = appState.cache else { return }
         sseTask = Task {
-            for await event in client.eventStream() {
-                guard !Task.isCancelled else { break }
-                try? await cache.applyEvent(event)
+            do {
+                for try await event in client.eventStream() {
+                    guard !Task.isCancelled else { break }
+                    try? await cache.applyEvent(event)
+                }
+            } catch {
+                // Stream ended; the client's internal backoff already retried
             }
         }
 

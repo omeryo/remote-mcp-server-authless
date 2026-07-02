@@ -2,14 +2,28 @@ import Foundation
 
 // MARK: - Command value type
 
-struct HueLensCommand: Sendable {
-    let intent: IntentClass
-    let targets: [CommandTarget]
-    let operations: [HueBridgeOperation]
-    let confidence: Double
-    let confirmationPhrase: String
+public struct HueLensCommand: Sendable {
+    public let intent: IntentClass
+    public let targets: [CommandTarget]
+    public let operations: [HueBridgeOperation]
+    public let confidence: Double
+    public let confirmationPhrase: String
 
-    enum IntentClass: Sendable {
+    public init(
+        intent: IntentClass,
+        targets: [CommandTarget],
+        operations: [HueBridgeOperation],
+        confidence: Double,
+        confirmationPhrase: String
+    ) {
+        self.intent = intent
+        self.targets = targets
+        self.operations = operations
+        self.confidence = confidence
+        self.confirmationPhrase = confirmationPhrase
+    }
+
+    public enum IntentClass: Sendable {
         case control
         case recallScene
         case query
@@ -20,15 +34,15 @@ struct HueLensCommand: Sendable {
     }
 }
 
-struct CommandTarget: Sendable {
-    let resourceId: String
-    let resourceType: HueResourceType
-    let displayName: String
+public struct CommandTarget: Sendable {
+    public let resourceId: String
+    public let resourceType: HueResourceType
+    public let displayName: String
 }
 
 // MARK: - Bridge operations
 
-enum HueBridgeOperation: Sendable {
+public enum HueBridgeOperation: Sendable {
     case setOn(resourceId: String, resourceType: HueResourceType, on: Bool)
     case setBrightness(resourceId: String, brightness: Double)
     case setColorTemperature(resourceId: String, mirek: Int)
@@ -40,9 +54,9 @@ enum HueBridgeOperation: Sendable {
 
 // MARK: - Activity mapping
 
-struct ActivityMapping: Codable, Sendable {
+public struct ActivityMapping: Codable, Sendable {
     let keyword: String
-    let displayName: String
+    public let displayName: String
     let operations: [ActivityOperation]
 }
 
@@ -63,7 +77,7 @@ struct ActivityOperation: Codable, Sendable {
 }
 
 extension ActivityMapping {
-    static let defaults: [ActivityMapping] = [
+    public static let defaults: [ActivityMapping] = [
         ActivityMapping(
             keyword: "movie",
             displayName: "Movie Mode",

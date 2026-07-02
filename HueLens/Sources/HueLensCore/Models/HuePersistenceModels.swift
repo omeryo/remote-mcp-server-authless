@@ -4,24 +4,24 @@ import SwiftData
 // MARK: - Cached resource (SwiftData)
 
 @Model
-final class CachedHueResource {
-    @Attribute(.unique) var resourceId: String
-    var resourceType: String
-    var name: String
-    var roomId: String?
-    var roomName: String?
-    var zoneIds: [String]
-    var isReachable: Bool
-    var isEnabled: Bool?
-    var isOn: Bool?
-    var brightness: Double?
-    var batteryLevel: Int?
-    var batteryState: String?
-    var lastSeen: Date?
-    var rawJSON: Data
-    var updatedAt: Date
+public final class CachedHueResource {
+    @Attribute(.unique) public var resourceId: String
+    public var resourceType: String
+    public var name: String
+    public var roomId: String?
+    public var roomName: String?
+    public var zoneIds: [String]
+    public var isReachable: Bool
+    public var isEnabled: Bool?
+    public var isOn: Bool?
+    public var brightness: Double?
+    public var batteryLevel: Int?
+    public var batteryState: String?
+    public var lastSeen: Date?
+    public var rawJSON: Data
+    public var updatedAt: Date
 
-    init(
+    public init(
         resourceId: String,
         resourceType: String,
         name: String,
@@ -55,24 +55,24 @@ final class CachedHueResource {
         self.updatedAt = updatedAt
     }
 
-    var hueResourceType: HueResourceType {
+    public var hueResourceType: HueResourceType {
         HueResourceType(rawValue: resourceType) ?? .unknown
     }
 
-    var uuid: UUID? { UUID(uuidString: resourceId) }
+    public var uuid: UUID? { UUID(uuidString: resourceId) }
 }
 
 // MARK: - User annotation (SwiftData)
 
 @Model
-final class HueDeviceAnnotation {
-    @Attribute(.unique) var resourceId: String
-    var userNote: String
-    var isFavorite: Bool
-    var lastViewedAt: Date
-    var customName: String?
+public final class HueDeviceAnnotation {
+    @Attribute(.unique) public var resourceId: String
+    public var userNote: String
+    public var isFavorite: Bool
+    public var lastViewedAt: Date
+    public var customName: String?
 
-    init(resourceId: String) {
+    public init(resourceId: String) {
         self.resourceId = resourceId
         self.userNote = ""
         self.isFavorite = false
@@ -83,15 +83,15 @@ final class HueDeviceAnnotation {
 // MARK: - Stored bridge credential (non-sensitive metadata only; secrets go to Keychain)
 
 @Model
-final class StoredBridge {
-    @Attribute(.unique) var bridgeId: String
-    var lastKnownIP: String
-    var certificatePublicKeyHash: String
-    var deviceName: String
-    var addedAt: Date
-    var isActive: Bool
+public final class StoredBridge {
+    @Attribute(.unique) public var bridgeId: String
+    public var lastKnownIP: String
+    public var certificatePublicKeyHash: String
+    public var deviceName: String
+    public var addedAt: Date
+    public var isActive: Bool
 
-    init(
+    public init(
         bridgeId: String,
         lastKnownIP: String,
         certificatePublicKeyHash: String,
@@ -110,8 +110,8 @@ final class StoredBridge {
 
 // MARK: - Schema container factory
 
-enum HueLensSchema {
-    static var schema: Schema {
+public enum HueLensSchema {
+    public static var schema: Schema {
         Schema([
             CachedHueResource.self,
             HueDeviceAnnotation.self,
@@ -119,7 +119,7 @@ enum HueLensSchema {
         ])
     }
 
-    static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
+    public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
         return try ModelContainer(for: schema, configurations: config)
     }

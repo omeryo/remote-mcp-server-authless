@@ -1,10 +1,12 @@
 import Foundation
 import CryptoKit
 
-actor BridgeAuthService {
+public actor BridgeAuthService {
+    public init() {}
+
     // Attempts to register with the bridge using the link-button flow.
     // The user must press the physical link button before calling this.
-    func register(bridge: DiscoveredBridge, deviceName: String) async throws -> BridgeCredential {
+    public func register(bridge: DiscoveredBridge, deviceName: String) async throws -> BridgeCredential {
         let tlsDelegate = FirstConnectionTLSDelegate()
         let session = URLSession(
             configuration: .ephemeral,
@@ -55,7 +57,7 @@ actor BridgeAuthService {
     }
 
     // Validates existing credentials by making a lightweight API call.
-    func validateCredential(_ credential: BridgeCredential, bridgeIP: String) async throws {
+    public func validateCredential(_ credential: BridgeCredential, bridgeIP: String) async throws {
         let client = HueBridgeClient(bridgeIP: bridgeIP, credential: credential)
         let _: HueAPIResponse<HueBridgeResource> = try await client.get("/resource/bridge")
     }

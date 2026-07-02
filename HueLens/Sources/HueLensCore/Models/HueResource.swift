@@ -34,7 +34,7 @@ struct HueMetadata: Codable, Sendable, Hashable {
 
 // MARK: - Resource types
 
-enum HueResourceType: String, Codable, CaseIterable, Sendable, Hashable {
+public enum HueResourceType: String, Codable, CaseIterable, Sendable, Hashable {
     case light
     case groupedLight = "grouped_light"
     case room

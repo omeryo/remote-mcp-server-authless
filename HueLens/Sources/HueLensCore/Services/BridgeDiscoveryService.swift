@@ -3,25 +3,27 @@ import Network
 
 // MARK: - Discovered bridge
 
-struct DiscoveredBridge: Identifiable, Sendable, Hashable {
-    let id: String
-    let ip: String
-    let port: Int
-    let source: DiscoverySource
+public struct DiscoveredBridge: Identifiable, Sendable, Hashable {
+    public let id: String
+    public let ip: String
+    public let port: Int
+    public let source: DiscoverySource
 
-    enum DiscoverySource: Sendable, Hashable {
+    public enum DiscoverySource: Sendable, Hashable {
         case mdns, nupnp, manual
     }
 }
 
 // MARK: - Discovery service
 
-actor BridgeDiscoveryService {
+public actor BridgeDiscoveryService {
+    public init() {}
+
     private var mdnsBrowser: NWBrowser?
     private var continuation: AsyncStream<[DiscoveredBridge]>.Continuation?
     private var discovered: [String: DiscoveredBridge] = [:]
 
-    func discover() -> AsyncStream<[DiscoveredBridge]> {
+    public func discover() -> AsyncStream<[DiscoveredBridge]> {
         AsyncStream { continuation in
             self.continuation = continuation
             Task {
@@ -31,7 +33,7 @@ actor BridgeDiscoveryService {
         }
     }
 
-    func probe(ip: String) async throws -> DiscoveredBridge {
+    public func probe(ip: String) async throws -> DiscoveredBridge {
         let delegate = FirstConnectionTLSDelegate()
         let session = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
         defer { session.invalidateAndCancel() }
@@ -51,7 +53,7 @@ actor BridgeDiscoveryService {
         return DiscoveredBridge(id: bridgeId, ip: ip, port: 443, source: .manual)
     }
 
-    func stop() {
+    public func stop() {
         mdnsBrowser?.cancel()
         mdnsBrowser = nil
         continuation?.finish()

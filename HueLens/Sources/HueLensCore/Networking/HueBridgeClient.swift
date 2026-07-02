@@ -3,13 +3,13 @@ import CryptoKit
 
 // MARK: - Bridge client
 
-actor HueBridgeClient {
+public actor HueBridgeClient {
     private let bridgeIP: String
     private let credential: BridgeCredential
     private let session: URLSession
     private var debounceMap: [String: Task<Void, Never>] = [:]
 
-    init(bridgeIP: String, credential: BridgeCredential) {
+    public init(bridgeIP: String, credential: BridgeCredential) {
         self.bridgeIP = bridgeIP
         self.credential = credential
         let delegate = BridgeTLSDelegate(expectedKeyHash: credential.certificatePublicKeyHash)
@@ -22,14 +22,14 @@ actor HueBridgeClient {
 
     // MARK: - Public API
 
-    func get<T: Decodable>(_ path: String) async throws -> T {
+    public func get<T: Decodable>(_ path: String) async throws -> T {
         let request = try makeRequest(method: "GET", path: path)
         let (data, response) = try await session.data(for: request)
         try validateResponse(response)
         return try decode(T.self, from: data)
     }
 
-    func put<T: Decodable>(_ path: String, body: some Encodable) async throws -> T {
+    public func put<T: Decodable>(_ path: String, body: some Encodable) async throws -> T {
         var request = try makeRequest(method: "PUT", path: path)
         request.httpBody = try JSONEncoder().encode(body)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -38,7 +38,7 @@ actor HueBridgeClient {
         return try decode(T.self, from: data)
     }
 
-    func post<T: Decodable>(_ path: String, body: some Encodable) async throws -> T {
+    public func post<T: Decodable>(_ path: String, body: some Encodable) async throws -> T {
         var request = try makeRequest(method: "POST", path: path)
         request.httpBody = try JSONEncoder().encode(body)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -48,14 +48,14 @@ actor HueBridgeClient {
     }
 
     // Fetches the complete resource graph as raw JSON for cache ingestion.
-    func getRawResourceGraph() async throws -> Data {
+    public func getRawResourceGraph() async throws -> Data {
         let request = try makeRequest(method: "GET", path: "/resource")
         let (data, response) = try await session.data(for: request)
         try validateResponse(response)
         return data
     }
 
-    func delete(_ path: String) async throws {
+    public func delete(_ path: String) async throws {
         let request = try makeRequest(method: "DELETE", path: path)
         let (data, response) = try await session.data(for: request)
         try validateResponse(response)
@@ -66,7 +66,7 @@ actor HueBridgeClient {
     }
 
     // Debounced PUT — coalesces rapid slider updates
-    func debouncedPut(_ path: String, body: some Encodable & Sendable, delay: Duration = .milliseconds(100)) {
+    public func debouncedPut(_ path: String, body: some Encodable & Sendable, delay: Duration = .milliseconds(100)) {
         debounceMap[path]?.cancel()
         let encodedBody = body
         debounceMap[path] = Task {
@@ -78,7 +78,7 @@ actor HueBridgeClient {
 
     // MARK: - Event stream
 
-    nonisolated func eventStream(lastEventId: String? = nil) -> AsyncThrowingStream<HueBridgeEvent, Error> {
+    public nonisolated func eventStream(lastEventId: String? = nil) -> AsyncThrowingStream<HueBridgeEvent, Error> {
         AsyncThrowingStream { continuation in
             Task {
                 var storedEventId = lastEventId
@@ -262,7 +262,7 @@ private enum SSEParser {
 
 // MARK: - Bridge event types
 
-enum HueBridgeEvent: Sendable {
+public enum HueBridgeEvent: Sendable {
     case add(resourceType: HueResourceType, id: UUID, data: Data)
     case update(resourceType: HueResourceType, id: UUID, data: Data)
     case delete(resourceType: HueResourceType, id: UUID)

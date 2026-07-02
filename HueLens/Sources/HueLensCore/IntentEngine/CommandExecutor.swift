@@ -1,15 +1,15 @@
 import Foundation
 
-actor CommandExecutor {
+public actor CommandExecutor {
     private let client: HueBridgeClient
     private var pendingReenable: [String: Task<Void, Never>] = [:]
 
-    init(client: HueBridgeClient) {
+    public init(client: HueBridgeClient) {
         self.client = client
     }
 
     // Executes a batch of operations, serializing writes to the same resource.
-    func execute(_ command: HueLensCommand) async throws -> [OperationResult] {
+    public func execute(_ command: HueLensCommand) async throws -> [OperationResult] {
         var results: [OperationResult] = []
 
         for operation in command.operations {
@@ -87,8 +87,8 @@ actor CommandExecutor {
     }
 }
 
-struct OperationResult: Sendable {
-    let operation: HueBridgeOperation
-    let success: Bool
-    let error: Error?
+public struct OperationResult: Sendable {
+    public let operation: HueBridgeOperation
+    public let success: Bool
+    public let error: Error?
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-enum HueLensError: Error, Sendable, LocalizedError {
+public enum HueLensError: Error, Sendable, LocalizedError {
     case bridgeNotFound
     case linkButtonNotPressed
     case credentialsExpired(bridgeId: String)
@@ -16,7 +16,7 @@ enum HueLensError: Error, Sendable, LocalizedError {
     case authorizationDenied
     case multipleErrors([HueLensError])
 
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .bridgeNotFound:
             "No Hue Bridge found on the local network. Make sure the bridge is powered on and connected."
@@ -49,7 +49,7 @@ enum HueLensError: Error, Sendable, LocalizedError {
         }
     }
 
-    var recoverySuggestion: String? {
+    public var recoverySuggestion: String? {
         switch self {
         case .linkButtonNotPressed:
             "Press the round button on top of the Hue Bridge, then tap Connect within 30 seconds."
@@ -65,8 +65,14 @@ enum HueLensError: Error, Sendable, LocalizedError {
     }
 }
 
-struct HueBridgeAPIError: Sendable, Codable {
-    let description: String
-    let type: Int?
-    let address: String?
+public struct HueBridgeAPIError: Sendable, Codable {
+    public let description: String
+    public let type: Int?
+    public let address: String?
+
+    public init(description: String, type: Int?, address: String?) {
+        self.description = description
+        self.type = type
+        self.address = address
+    }
 }
